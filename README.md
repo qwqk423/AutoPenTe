@@ -674,4 +674,6 @@ A: 测试证据保存在 `backend/workspace/missions/{mission_id}/evidence/` 目
 
 **项目团队**: AutoPenTe 开发团队  
 **版本**: v1.0.0  
-**最后更新**: 2026-04-21
+**最后更新**: 2026-04-22
+
+T2607994-千问团队
