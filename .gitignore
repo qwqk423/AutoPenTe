@@ -1,0 +1,126 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+eggs/
+*.egg
+*.pyd
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+venv/
+ENV/
+.venv/
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.claude
+
+# Logs
+logs/
+*.log
+
+# Backend
+backend/logs/
+backend/config.json
+backend/reports/
+backend/workspace/missions/
+backend/workspace/reports/
+
+# Frontend
+frontend/.next/
+frontend/node_modules/
+frontend/*.tsbuildinfo
+
+# Next.js build output
+frontend/out/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Plans (optional - uncomment if you don't want to commit plans)
+
+
+# Test files
+test
+
+# Todo list data
+**/tools/.todo_list/
+**/sessions/
+
+# Plans directory
+plans/
+
+# Documentation files
+AutoPenTe安装教学文档.md
+AutoPenTe核心功能模块说明.md
+
+# Database
+*.sqlite3
+*.db
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
+coverage/
+.tox/
+.nox/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# Pytype
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# FastAPI/Flask
+instance/
+
+# Node.js
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.npm
+.yarn-integrity
+.eslintcache
+.stylelintcache
+
+# Misc
+.cache/
+celerybeat-schedule
+*.pid
+*.seed
+*.pid.lock
+
+# Trae specific
+.trae/
+
+# 1.TXT is temporary
+1.TXT
