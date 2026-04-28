@@ -176,17 +176,18 @@ class StartupValidator:
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired, FileNotFoundError) as e:
             self.results.append(CheckResult(
                 name="Docker 服务",
-                status=CheckStatus.FAIL,
-                message=f"Docker 服务未启动或无法连接",
-                solution="""请启动 Docker 服务：
+                status=CheckStatus.WARNING,
+                message=f"Docker 服务未启动或无法连接，沙箱隔离功能将不可用",
+                solution="""请启动 Docker 服务以启用沙箱隔离：
     1. Windows: 启动 Docker Desktop 应用
     2. Linux: sudo systemctl start docker
     3. macOS: 启动 Docker Desktop 应用
     
-    启动后请等待 Docker 完全初始化（图标变绿）后再重试""",
+    启动后请等待 Docker 完全初始化（图标变绿）后再重试
+    
+    注意：Docker 未运行时，测试任务将直接在主机环境执行，请注意安全风险""",
                 details={"error": str(e)}
             ))
-            self.has_errors = True
     
     def _find_docker_cmd(self) -> Optional[str]:
         """查找 docker 命令路径"""

@@ -203,9 +203,18 @@ class SandboxManager:
         if self._initialized:
             return
 
-        self._client = docker.from_env()
+        self._client = None
         self._sandboxes: Dict[str, MissionSandbox] = {}
+        self._docker_available = False
         self._initialized = True
+
+        try:
+            self._client = docker.from_env()
+            self._client.ping()
+            self._docker_available = True
+            logger.info("Docker 服务可用")
+        except Exception as e:
+            logger.warning(f"Docker 服务不可用: {e}，将使用主机模式执行命令")
 
         atexit.register(self._cleanup_all)
         # Windows 上信号处理会干扰 uvicorn 热重载，只在非 Windows 系统上注册
@@ -215,6 +224,10 @@ class SandboxManager:
             signal.signal(signal.SIGINT, self._cleanup_all)
 
         logger.info("SandboxManager 初始化完成")
+
+    @property
+    def docker_available(self) -> bool:
+        return self._docker_available
 
     def _get_network_subnet(self, mission_id: str) -> str:
         """根据 mission_id 生成固定子网，避免随机分配冲突"""
@@ -229,6 +242,12 @@ class SandboxManager:
         if mission_id in self._sandboxes:
             logger.warning(f"Mission {mission_id} 已存在，返回现有沙箱")
             return self._sandboxes[mission_id]
+
+        if not self._docker_available:
+            sandbox = HostSandbox(mission_id, target)
+            self._sandboxes[mission_id] = sandbox
+            logger.info(f"Mission {mission_id} 使用主机模式沙箱")
+            return sandbox
 
         if network_name is None:
             network_name = f"pentest-{mission_id}"
